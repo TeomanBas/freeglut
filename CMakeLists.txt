@@ -1,4 +1,14 @@
 CMAKE_MINIMUM_REQUIRED(VERSION 3.1...4.2 FATAL_ERROR)
+
+if(POLICY CMP0091)
+    cmake_policy(SET CMP0091 NEW)
+endif()
+
+if(MSVC)
+	set(CMAKE_MSVC_RUNTIME_LIBRARY
+        "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
 PROJECT(freeglut LANGUAGES C)
 
 #######################
